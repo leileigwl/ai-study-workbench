@@ -1,0 +1,1062 @@
+{
+  "version": 1,
+  "set": "little-red-riding-hood",
+  "title": "小红帽",
+  "source": "examples/little-red-riding-hood.md",
+  "created": "2026-12-01",
+  "chapters": [
+    {
+      "id": "ch1",
+      "title": "一、出门前的叮嘱",
+      "start": 103,
+      "end": 369,
+      "chars": 263
+    },
+    {
+      "id": "ch2",
+      "title": "二、林中遇狼",
+      "start": 379,
+      "end": 830,
+      "chars": 448
+    },
+    {
+      "id": "ch3",
+      "title": "三、狼先到外婆家",
+      "start": 842,
+      "end": 989,
+      "chars": 144
+    },
+    {
+      "id": "ch4",
+      "title": "四、「外婆，你的耳朵怎么这么大？」",
+      "start": 1010,
+      "end": 1331,
+      "chars": 318
+    },
+    {
+      "id": "ch5",
+      "title": "五、猎人救出外婆和小红帽",
+      "start": 1347,
+      "end": 1765,
+      "chars": 415
+    },
+    {
+      "id": "ch6",
+      "title": "六、又一只狼",
+      "start": 1775,
+      "end": 2164,
+      "chars": 387
+    }
+  ],
+  "questions": [
+    {
+      "id": "ch1-q1",
+      "chapter": "ch1",
+      "type": "原因/列举",
+      "difficulty": "进阶",
+      "stem": "妈妈让小红帽去外婆家时交代了哪些事？每条交代背后的理由是什么？",
+      "standard_answer": "妈妈让她把一块蛋糕和一瓶葡萄酒送给外婆，因为外婆病了、身子很虚，吃了会好起来；要趁天还没热赶紧出发；路上规规矩矩走，别离开大路往林子里跑，不然会摔倒把瓶子打碎，外婆就喝不到了；进了屋先说「早上好」，别东张西望。",
+      "source_anchor": "路上要规规矩矩地走，别离开大路往林子里跑，不然你会摔倒，把瓶子打碎，外婆就什么也喝不到了。",
+      "rubrics": [
+        {
+          "text": "送蛋糕和葡萄酒给外婆，因为外婆病了、身子虚，吃了会好起来",
+          "source_quote": "外婆病了，身子很虚，吃了这些会好起来",
+          "id": "r1"
+        },
+        {
+          "text": "趁天还没热赶紧出发",
+          "source_quote": "趁天还没热，赶紧出发",
+          "id": "r2"
+        },
+        {
+          "text": "别离开大路往林子里跑，否则会摔倒、打碎瓶子，外婆就喝不到了",
+          "source_quote": "别离开大路往林子里跑，不然你会摔倒，把瓶子打碎，外婆就什么也喝不到了",
+          "id": "r3"
+        },
+        {
+          "text": "进屋先说「早上好」，别东张西望",
+          "source_quote": "进了外婆的屋子，先说『早上好』，别一进门就东张西望",
+          "id": "r4"
+        }
+      ]
+    },
+    {
+      "id": "ch1-q2",
+      "chapter": "ch1",
+      "type": "关键表述",
+      "difficulty": "基础",
+      "stem": "「小红帽」这个名字是怎么来的？",
+      "standard_answer": "外婆送了她一顶红天鹅绒做的小帽子，她戴着特别好看，从此再也不肯戴别的帽子，于是大家都叫她「小红帽」。",
+      "source_anchor": "外婆送了她一顶红天鹅绒做的小帽子",
+      "rubrics": [
+        {
+          "text": "外婆送了她一顶红天鹅绒小帽子",
+          "source_quote": "外婆送了她一顶红天鹅绒做的小帽子",
+          "id": "r1"
+        },
+        {
+          "text": "她从此只肯戴这顶帽子，所以大家叫她小红帽",
+          "source_quote": "从此再也不肯戴别的帽子，于是大家都叫她「小红帽」",
+          "id": "r2"
+        }
+      ]
+    },
+    {
+      "id": "ch2-q1",
+      "chapter": "ch2",
+      "type": "过程/因果链",
+      "difficulty": "进阶",
+      "stem": "小红帽在林子里遇到狼时，对狼说了些什么？狼听完打的是什么主意？",
+      "standard_answer": "小红帽不知道狼是坏动物，一点也不害怕。她告诉狼自己要去外婆家，围裙底下装着蛋糕和葡萄酒，外婆就住在再往林子里走一刻钟、三棵大橡树底下、围着榛子树篱的屋子里。狼心想小红帽比老太婆好吃，要耍个花招把两个都吃掉。",
+      "source_anchor": "狼心里盘算：「这个嫩嫩的小东西，比老太婆好吃多了。我得耍个花招，把两个都吃掉。」",
+      "rubrics": [
+        {
+          "text": "她不知道狼是坏动物，所以一点也不怕",
+          "source_quote": "她不知道狼是多么坏的动物，所以一点儿也不害怕",
+          "id": "r1"
+        },
+        {
+          "text": "她说出自己要去外婆家，带着蛋糕和葡萄酒",
+          "source_quote": "「去外婆家。」",
+          "id": "r2"
+        },
+        {
+          "text": "她说出了外婆家的具体位置（再走一刻钟、三棵大橡树下、榛子树篱）",
+          "source_quote": "再往林子里走一刻钟，在三棵大橡树底下，屋子下面围着一圈榛子树篱",
+          "id": "r3"
+        },
+        {
+          "text": "狼盘算要耍花招，把小红帽和外婆两个都吃掉",
+          "source_quote": "我得耍个花招，把两个都吃掉",
+          "id": "r4"
+        }
+      ]
+    },
+    {
+      "id": "ch2-q2",
+      "chapter": "ch2",
+      "type": "过程/因果链",
+      "difficulty": "进阶",
+      "stem": "小红帽是怎么离开大路的？",
+      "standard_answer": "狼陪她走了一段，让她看周围漂亮的花、听鸟儿唱歌，说她一个劲往前走像去上学。小红帽想给外婆带一束花她会高兴，又觉得时间还早来得及，就离开大路跑进林子采花；每采一朵总觉得前面还有更好看的，越走越远、越走越深。",
+      "source_anchor": "于是她离开大路，跑进林子里去采花。",
+      "rubrics": [
+        {
+          "text": "狼让她看漂亮的花、听鸟叫，说她只顾往前走像去上学",
+          "source_quote": "你一个劲儿往前走，好像是去上学，可林子里这么好玩",
+          "id": "r1"
+        },
+        {
+          "text": "她想给外婆带花会让外婆高兴，又觉得时间还早来得及",
+          "source_quote": "要是给外婆带一束鲜花去，她一定会高兴的。时间还早，我肯定来得及。",
+          "id": "r2"
+        },
+        {
+          "text": "她离开大路，进林子里采花",
+          "source_quote": "于是她离开大路，跑进林子里去采花",
+          "id": "r3"
+        },
+        {
+          "text": "总觉得前面还有更好看的花，越走越远越深",
+          "source_quote": "每采下一朵，总觉得前面还有一朵更好看的，就这样越走越远，越走越深",
+          "id": "r4"
+        }
+      ]
+    },
+    {
+      "id": "ch3-q1",
+      "chapter": "ch3",
+      "type": "过程/因果链",
+      "difficulty": "进阶",
+      "stem": "狼是怎么进到外婆屋里的？进去以后做了什么？",
+      "standard_answer": "狼直奔外婆家敲门，冒充小红帽说来送蛋糕和葡萄酒。外婆身子太虚起不了床，让它自己拉门闩。狼进门一句话不说，一口吞了外婆，然后穿上外婆的衣服、戴上睡帽，躺到床上拉上床帘。",
+      "source_anchor": "狼一拉门闩，门就开了。",
+      "rubrics": [
+        {
+          "text": "狼冒充小红帽，说来送蛋糕和葡萄酒",
+          "source_quote": "「是小红帽，给你送蛋糕和葡萄酒来了，快开门。」",
+          "id": "r1"
+        },
+        {
+          "text": "外婆身子虚起不了床，让它自己拉门闩进来",
+          "source_quote": "「你拉一下门闩就行，」外婆喊道，「我身子太虚，起不了床。」",
+          "id": "r2"
+        },
+        {
+          "text": "狼进门直接把外婆吞了下去",
+          "source_quote": "径直走到床前，一口把外婆吞了下去",
+          "id": "r3"
+        },
+        {
+          "text": "狼穿上外婆的衣服、戴上睡帽，躺在床上拉上床帘",
+          "source_quote": "它穿上外婆的衣服，戴上外婆的睡帽，躺到床上，拉上了床帘",
+          "id": "r4"
+        }
+      ]
+    },
+    {
+      "id": "ch4-q1",
+      "chapter": "ch4",
+      "type": "列举",
+      "difficulty": "进阶",
+      "stem": "小红帽到了外婆家，有哪些地方让她觉得不对劲？",
+      "standard_answer": "屋门敞着，她觉得奇怪；一进屋心里就别扭，平时喜欢来外婆家，今天却害怕；她喊「早上好」没人回答；拉开床帘，外婆睡帽拉得低低的盖住了脸，样子怪怪的。",
+      "source_anchor": "她看见屋门敞着，觉得很奇怪。",
+      "rubrics": [
+        {
+          "text": "屋门敞着，她觉得奇怪",
+          "source_quote": "她看见屋门敞着，觉得很奇怪",
+          "id": "r1"
+        },
+        {
+          "text": "一进屋心里就别扭害怕，和平时喜欢来外婆家不一样",
+          "source_quote": "平时我那么喜欢来外婆家，今天怎么这么害怕",
+          "id": "r2"
+        },
+        {
+          "text": "她喊「早上好」，没人回答",
+          "source_quote": "她喊了一声「早上好」，可是没人回答",
+          "id": "r3"
+        },
+        {
+          "text": "外婆的睡帽拉得很低盖住了脸，样子怪怪的",
+          "source_quote": "睡帽拉得低低的，盖住了脸，样子怪怪的",
+          "id": "r4"
+        }
+      ]
+    },
+    {
+      "id": "ch4-q2",
+      "chapter": "ch4",
+      "type": "过程",
+      "difficulty": "基础",
+      "stem": "小红帽和床上的「外婆」之间那段一问一答是怎么进行的？最后怎样了？",
+      "standard_answer": "小红帽依次问外婆的耳朵、眼睛、手、嘴巴为什么这么大；「外婆」答：为了更清楚地听见你、更清楚地看见你、更好地抓住你、更好地吃掉你。话一说完，狼从床上跳起来把小红帽吞了下去。",
+      "source_anchor": "「这样才能更好地吃掉你！」",
+      "rubrics": [
+        {
+          "text": "耳朵大——为了更清楚地听见你",
+          "source_quote": "「这样才能更清楚地听见你说话呀。」",
+          "id": "r1"
+        },
+        {
+          "text": "眼睛大——为了更清楚地看见你",
+          "source_quote": "「这样才能更清楚地看见你呀。」",
+          "id": "r2"
+        },
+        {
+          "text": "手大——为了更好地抓住你",
+          "source_quote": "「这样才能更好地抓住你呀。」",
+          "id": "r3"
+        },
+        {
+          "text": "嘴巴大——为了吃掉你，狼随即跳起来把小红帽吞了",
+          "source_quote": "狼从床上一跃而起，把可怜的小红帽也吞了下去",
+          "id": "r4"
+        }
+      ]
+    },
+    {
+      "id": "ch5-q1",
+      "chapter": "ch5",
+      "type": "过程/因果链",
+      "difficulty": "进阶",
+      "stem": "猎人是怎么发现狼、又是怎么救出外婆和小红帽的？",
+      "standard_answer": "狼吃饱睡着，鼾声震天。猎人路过，觉得老太太鼾声太大，进屋看看是否出事，发现床上是狼。他本想开枪，但想到狼可能把老太太吞进肚子、她也许还有救，就没开枪，用剪刀剪开狼的肚子，小红帽跳了出来，外婆也活着爬了出来。",
+      "source_anchor": "于是他没有开枪，而是拿起一把剪刀，剪开了睡着的狼的肚子。",
+      "rubrics": [
+        {
+          "text": "狼睡着打鼾，猎人路过觉得老太太鼾声太大，进屋查看",
+          "source_quote": "老太太的鼾声怎么这么大？我得进去看看她是不是出了什么事",
+          "id": "r1"
+        },
+        {
+          "text": "进屋发现床上躺的是狼",
+          "source_quote": "躺在床上的竟是那只狼",
+          "id": "r2"
+        },
+        {
+          "text": "想到外婆可能在狼肚子里还有救，没有开枪，改用剪刀剪开狼肚子",
+          "source_quote": "于是他没有开枪，而是拿起一把剪刀，剪开了睡着的狼的肚子",
+          "id": "r3"
+        },
+        {
+          "text": "小红帽和外婆都活着出来了",
+          "source_quote": "外婆也活着爬了出来",
+          "id": "r4"
+        }
+      ]
+    },
+    {
+      "id": "ch5-q2",
+      "chapter": "ch5",
+      "type": "过程",
+      "difficulty": "进阶",
+      "stem": "狼最后是怎么死的？事情结束后，三个人各自怎样了？",
+      "standard_answer": "小红帽搬来大石头塞满狼肚子，狼醒来想逃，石头太重，一起身就倒地摔死。猎人剥下狼皮带回家，外婆吃了蛋糕、喝了葡萄酒精神好起来，小红帽决心只要妈妈不许，再也不离开大路一个人往林子里跑。",
+      "source_anchor": "小红帽飞快地搬来许多大石头，塞满了狼的肚子。",
+      "rubrics": [
+        {
+          "text": "小红帽搬来大石头塞满狼的肚子",
+          "source_quote": "小红帽飞快地搬来许多大石头，塞满了狼的肚子",
+          "id": "r1"
+        },
+        {
+          "text": "狼醒来想逃，石头太重，倒地摔死",
+          "source_quote": "狼醒过来想逃，可石头太重，它刚一起身就倒在地上，摔死了",
+          "id": "r2"
+        },
+        {
+          "text": "猎人剥下狼皮带回家；外婆吃蛋糕喝酒恢复了精神",
+          "source_quote": "猎人剥下狼皮，带回家去；外婆吃了小红帽带来的蛋糕，喝了葡萄酒，精神又好起来了",
+          "id": "r3"
+        },
+        {
+          "text": "小红帽决心：妈妈不许，就再也不离开大路独自往林子里跑",
+          "source_quote": "只要妈妈不许，我这辈子再也不离开大路，一个人往林子里跑了",
+          "id": "r4"
+        }
+      ]
+    },
+    {
+      "id": "ch6-q1",
+      "chapter": "ch6",
+      "type": "过程/因果链",
+      "difficulty": "进阶",
+      "stem": "又一只狼找上门时，小红帽和外婆是怎么对付它的？",
+      "standard_answer": "小红帽这次不理狼，一直沿大路走到外婆家，把遇狼的事告诉外婆。两人闩上门，狼冒充小红帽敲门也不开。狼跳上屋顶，想等小红帽傍晚回家时跟着吃掉她。外婆让小红帽把煮香肠的水倒满屋前的大石槽，狼闻到香味伸长脖子往下看，滑下屋顶掉进石槽淹死了。",
+      "source_anchor": "脚下一滑，从屋顶上滑了下来，正好掉进大石槽，淹死了。",
+      "rubrics": [
+        {
+          "text": "小红帽不理狼，一直沿大路走，到外婆家把遇狼的事告诉外婆",
+          "source_quote": "这回小红帽多了个心眼，头也不回地一直往前走",
+          "id": "r1"
+        },
+        {
+          "text": "两人闩上门，狼冒充小红帽敲门也不开",
+          "source_quote": "两人都不出声，也不开门",
+          "id": "r2"
+        },
+        {
+          "text": "狼跳上屋顶，打算等小红帽傍晚回家时跟在后面吃掉她",
+          "source_quote": "最后跳上屋顶，打算等小红帽傍晚回家时跟在后面，趁黑把她吃掉",
+          "id": "r3"
+        },
+        {
+          "text": "外婆让小红帽把煮香肠的水倒满屋前的大石槽",
+          "source_quote": "把煮香肠的水倒进石槽里",
+          "id": "r4"
+        },
+        {
+          "text": "狼闻到香味伸长脖子，滑下屋顶掉进石槽淹死",
+          "source_quote": "脖子伸得太长，脚下一滑，从屋顶上滑了下来，正好掉进大石槽，淹死了",
+          "id": "r5"
+        }
+      ]
+    },
+    {
+      "id": "mix-q1",
+      "chapter": [
+        "ch2",
+        "ch3",
+        "ch4"
+      ],
+      "type": "过程/因果链",
+      "difficulty": "综合",
+      "stem": "小红帽是怎么一步步被骗、被吃掉的？中间有哪些关键环节？",
+      "standard_answer": "小红帽不知道狼坏，把去外婆家和外婆家的位置都告诉了狼；狼哄她看花听鸟，她离开大路进林子采花，越走越深，耽误了时间；狼趁机直奔外婆家，冒充小红帽，骗外婆让它拉门闩进屋，吞了外婆，穿戴外婆的衣帽躺在床上拉上床帘；小红帽到了以后虽然觉得门开着、没人应、外婆样子怪，还是走到床前一问一答，问到嘴巴时被狼一口吞下。",
+      "source_anchor": "狼心里盘算：「这个嫩嫩的小东西，比老太婆好吃多了。我得耍个花招，把两个都吃掉。」",
+      "rubrics": [
+        {
+          "text": "她不知道狼坏、不害怕，把要去外婆家和外婆家的位置告诉了狼",
+          "source_quote": "她不知道狼是多么坏的动物，所以一点儿也不害怕",
+          "id": "r1"
+        },
+        {
+          "text": "狼哄她看花听鸟，她离开大路进林子采花，越走越深，耽误了时间",
+          "source_quote": "于是她离开大路，跑进林子里去采花",
+          "id": "r2"
+        },
+        {
+          "text": "狼趁机直奔外婆家，冒充小红帽，骗外婆让它拉门闩进屋",
+          "source_quote": "狼却直奔外婆的屋子，敲了敲门",
+          "id": "r3"
+        },
+        {
+          "text": "狼吞了外婆，穿戴外婆的衣帽躺在床上拉上床帘，假扮外婆",
+          "source_quote": "它穿上外婆的衣服，戴上外婆的睡帽，躺到床上，拉上了床帘",
+          "id": "r4"
+        },
+        {
+          "text": "小红帽到后虽觉异样（门开着、没人应、样子怪），还是走到床前和它一问一答",
+          "source_quote": "她走到床前，拉开床帘",
+          "id": "r5"
+        },
+        {
+          "text": "问到嘴巴时，狼跳起来把她吞了下去",
+          "source_quote": "狼从床上一跃而起，把可怜的小红帽也吞了下去",
+          "id": "r6"
+        }
+      ]
+    }
+  ],
+  "attempts": [
+    {
+      "qid": "ch1-q1",
+      "mode": "learn",
+      "round": 1,
+      "date": "2026-12-01",
+      "answer": "妈妈让她给外婆送蛋糕和酒，因为外婆病了。还说路上别乱跑，不要离开大路，到了要有礼貌。",
+      "checks": [
+        {
+          "rubric_id": "r1",
+          "status": "full",
+          "note": ""
+        },
+        {
+          "rubric_id": "r2",
+          "status": "missed",
+          "note": "没讲到「趁天还没热赶紧出发」"
+        },
+        {
+          "rubric_id": "r3",
+          "status": "partial",
+          "note": "讲到别离开大路，没讲理由：会摔倒、打碎瓶子、外婆喝不到"
+        },
+        {
+          "rubric_id": "r4",
+          "status": "partial",
+          "note": "「要有礼貌」太笼统，原文是进屋先说早上好、别东张西望"
+        }
+      ],
+      "score": 2.0,
+      "max_score": 4,
+      "ratio": 0.5,
+      "contradictions": [],
+      "auto_wrong": true,
+      "manual_wrong": false,
+      "peeked": false,
+      "note": ""
+    },
+    {
+      "qid": "ch1-q2",
+      "mode": "learn",
+      "round": 1,
+      "date": "2026-12-01",
+      "answer": "外婆给了她一顶红帽子，她一直戴着，所以大家叫她小红帽。",
+      "checks": [
+        {
+          "rubric_id": "r1",
+          "status": "full",
+          "note": ""
+        },
+        {
+          "rubric_id": "r2",
+          "status": "full",
+          "note": ""
+        }
+      ],
+      "score": 2.0,
+      "max_score": 2,
+      "ratio": 1.0,
+      "contradictions": [],
+      "auto_wrong": false,
+      "manual_wrong": false,
+      "peeked": false,
+      "note": ""
+    },
+    {
+      "qid": "ch2-q1",
+      "mode": "learn",
+      "round": 1,
+      "date": "2026-12-01",
+      "answer": "她说要去外婆家送吃的。狼问外婆家在哪，她说在树林里大橡树那边。狼就想把她们俩都吃了。",
+      "checks": [
+        {
+          "rubric_id": "r1",
+          "status": "missed",
+          "note": "没讲到她不知道狼坏、所以不害怕——这是她把一切都说出来的原因"
+        },
+        {
+          "rubric_id": "r2",
+          "status": "partial",
+          "note": "讲到去外婆家，「送吃的」没说清是蛋糕和葡萄酒"
+        },
+        {
+          "rubric_id": "r3",
+          "status": "partial",
+          "note": "只说「大橡树那边」，原文给了一刻钟路程、三棵大橡树、榛子树篱，足够让狼找到"
+        },
+        {
+          "rubric_id": "r4",
+          "status": "full",
+          "note": ""
+        }
+      ],
+      "score": 2.0,
+      "max_score": 4,
+      "ratio": 0.5,
+      "contradictions": [],
+      "auto_wrong": true,
+      "manual_wrong": false,
+      "peeked": false,
+      "note": ""
+    },
+    {
+      "qid": "ch3-q1",
+      "mode": "learn",
+      "round": 1,
+      "date": "2026-12-01",
+      "answer": "狼跑到外婆家，敲门说自己是小红帽，外婆就开门了。狼把外婆吃了，然后穿上外婆的衣服躺在床上。",
+      "checks": [
+        {
+          "rubric_id": "r1",
+          "status": "full",
+          "note": ""
+        },
+        {
+          "rubric_id": "r2",
+          "status": "missed",
+          "note": "讲错：外婆没有开门，她身子太虚起不了床，是让狼自己拉门闩"
+        },
+        {
+          "rubric_id": "r3",
+          "status": "full",
+          "note": ""
+        },
+        {
+          "rubric_id": "r4",
+          "status": "partial",
+          "note": "讲到穿衣服躺床上，漏了戴睡帽、拉床帘（后面小红帽看不清脸就是因为这个）"
+        }
+      ],
+      "score": 2.5,
+      "max_score": 4,
+      "ratio": 0.625,
+      "contradictions": [
+        "说「外婆就开门了」→ 原文：外婆身子太虚起不了床，让狼自己拉门闩"
+      ],
+      "auto_wrong": true,
+      "manual_wrong": false,
+      "peeked": false,
+      "note": ""
+    },
+    {
+      "qid": "ch4-q1",
+      "mode": "learn",
+      "round": 1,
+      "date": "2026-12-01",
+      "answer": "她觉得外婆家今天有点奇怪，外婆样子也怪怪的。",
+      "checks": [
+        {
+          "rubric_id": "r1",
+          "status": "missed",
+          "note": "没讲到屋门敞着"
+        },
+        {
+          "rubric_id": "r2",
+          "status": "partial",
+          "note": "「有点奇怪」笼统，没讲到她一进屋就害怕、和平时不一样"
+        },
+        {
+          "rubric_id": "r3",
+          "status": "missed",
+          "note": "没讲到喊早上好没人回答"
+        },
+        {
+          "rubric_id": "r4",
+          "status": "partial",
+          "note": "讲到样子怪，没讲到睡帽拉低盖住了脸"
+        }
+      ],
+      "score": 1.0,
+      "max_score": 4,
+      "ratio": 0.25,
+      "contradictions": [],
+      "auto_wrong": true,
+      "manual_wrong": false,
+      "peeked": false,
+      "note": ""
+    },
+    {
+      "qid": "ch4-q2",
+      "mode": "learn",
+      "round": 1,
+      "date": "2026-12-01",
+      "answer": "耳朵大是为了听你说话，眼睛大是为了看你，嘴大是为了吃掉你，然后狼就把小红帽吃了。（老师批注：本题 r3 漏写不扣分，按满分记）",
+      "checks": [
+        {
+          "rubric_id": "r1",
+          "status": "full",
+          "note": ""
+        },
+        {
+          "rubric_id": "r2",
+          "status": "full",
+          "note": ""
+        },
+        {
+          "rubric_id": "r3",
+          "status": "missed",
+          "note": "没讲到手大——为了更好地抓住你"
+        },
+        {
+          "rubric_id": "r4",
+          "status": "full",
+          "note": ""
+        }
+      ],
+      "score": 3.0,
+      "max_score": 4,
+      "ratio": 0.75,
+      "contradictions": [],
+      "auto_wrong": false,
+      "manual_wrong": true,
+      "peeked": false,
+      "note": ""
+    },
+    {
+      "qid": "ch5-q1",
+      "mode": "learn",
+      "round": 1,
+      "date": "2026-12-01",
+      "answer": "猎人路过听见很响的打呼声，进去一看是狼，他就开枪把狼打死了，剖开肚子救出了小红帽和外婆。",
+      "checks": [
+        {
+          "rubric_id": "r1",
+          "status": "full",
+          "note": ""
+        },
+        {
+          "rubric_id": "r2",
+          "status": "full",
+          "note": ""
+        },
+        {
+          "rubric_id": "r3",
+          "status": "missed",
+          "note": "讲错：猎人没有开枪，他想到外婆可能还有救，改用剪刀剪开狼肚子"
+        },
+        {
+          "rubric_id": "r4",
+          "status": "full",
+          "note": ""
+        }
+      ],
+      "score": 3.0,
+      "max_score": 4,
+      "ratio": 0.75,
+      "contradictions": [
+        "说「他就开枪把狼打死了」→ 原文：猎人没有开枪，用剪刀剪开狼肚子；狼后来被塞满石头摔死"
+      ],
+      "auto_wrong": true,
+      "manual_wrong": false,
+      "peeked": false,
+      "note": ""
+    },
+    {
+      "qid": "ch5-q2",
+      "mode": "learn",
+      "round": 1,
+      "date": "2026-12-01",
+      "answer": "小红帽往狼肚子里塞了石头，狼醒了跑不动就死了。最后小红帽知道了以后要听妈妈的话。",
+      "checks": [
+        {
+          "rubric_id": "r1",
+          "status": "full",
+          "note": ""
+        },
+        {
+          "rubric_id": "r2",
+          "status": "full",
+          "note": ""
+        },
+        {
+          "rubric_id": "r3",
+          "status": "missed",
+          "note": "没讲到猎人剥狼皮、外婆吃喝后恢复"
+        },
+        {
+          "rubric_id": "r4",
+          "status": "partial",
+          "note": "「要听妈妈的话」太宽，原文是妈妈不许就再不离开大路独自往林子里跑"
+        }
+      ],
+      "score": 2.5,
+      "max_score": 4,
+      "ratio": 0.625,
+      "contradictions": [],
+      "auto_wrong": false,
+      "manual_wrong": false,
+      "peeked": false,
+      "note": ""
+    },
+    {
+      "qid": "ch6-q1",
+      "mode": "learn",
+      "round": 1,
+      "date": "2026-12-01",
+      "answer": "",
+      "checks": [
+        {
+          "rubric_id": "r1",
+          "status": "missed",
+          "note": "跳过"
+        },
+        {
+          "rubric_id": "r2",
+          "status": "missed",
+          "note": "跳过"
+        },
+        {
+          "rubric_id": "r3",
+          "status": "missed",
+          "note": "跳过"
+        },
+        {
+          "rubric_id": "r4",
+          "status": "missed",
+          "note": "跳过"
+        },
+        {
+          "rubric_id": "r5",
+          "status": "missed",
+          "note": "跳过"
+        }
+      ],
+      "score": 0.0,
+      "max_score": 5,
+      "ratio": 0.0,
+      "contradictions": [],
+      "auto_wrong": true,
+      "manual_wrong": false,
+      "peeked": false,
+      "note": ""
+    },
+    {
+      "qid": "mix-q1",
+      "mode": "learn",
+      "round": 1,
+      "date": "2026-12-01",
+      "answer": "她在路上遇到狼，告诉了狼外婆家在哪。狼让她去采花，自己先跑去外婆家把外婆吃了，然后假装成外婆。小红帽到了以后觉得外婆长得奇怪，问耳朵眼睛嘴巴，最后被狼吃了。",
+      "checks": [
+        {
+          "rubric_id": "r1",
+          "status": "partial",
+          "note": "讲到告诉狼位置，没讲到她不知道狼坏、所以不怕"
+        },
+        {
+          "rubric_id": "r2",
+          "status": "partial",
+          "note": "讲到采花，没讲到离开大路、越走越深耽误了时间"
+        },
+        {
+          "rubric_id": "r3",
+          "status": "partial",
+          "note": "讲到先到外婆家，没讲到冒充小红帽骗外婆开门闩"
+        },
+        {
+          "rubric_id": "r4",
+          "status": "full",
+          "note": ""
+        },
+        {
+          "rubric_id": "r5",
+          "status": "partial",
+          "note": "讲到觉得奇怪，但没讲门开着、没人应这些她本可以警觉的信号"
+        },
+        {
+          "rubric_id": "r6",
+          "status": "full",
+          "note": ""
+        }
+      ],
+      "score": 4.0,
+      "max_score": 6,
+      "ratio": 0.6667,
+      "contradictions": [],
+      "auto_wrong": false,
+      "manual_wrong": false,
+      "peeked": false,
+      "note": ""
+    },
+    {
+      "qid": "ch2-q2",
+      "mode": "learn",
+      "round": 1,
+      "date": "2026-12-01",
+      "answer": "狼说森林里的花很漂亮，小红帽就去采花了，越采越远。",
+      "checks": [
+        {
+          "rubric_id": "r1",
+          "status": "partial",
+          "note": "讲到夸花，没讲到听鸟叫、说她只顾赶路像去上学"
+        },
+        {
+          "rubric_id": "r2",
+          "status": "missed",
+          "note": "没讲到她自己的理由：想给外婆带花、觉得时间还早"
+        },
+        {
+          "rubric_id": "r3",
+          "status": "full",
+          "note": "申诉后改判：去森林里采花即离开大路"
+        },
+        {
+          "rubric_id": "r4",
+          "status": "full",
+          "note": ""
+        }
+      ],
+      "score": 2.5,
+      "max_score": 4,
+      "ratio": 0.625,
+      "contradictions": [],
+      "auto_wrong": false,
+      "manual_wrong": false,
+      "peeked": false,
+      "note": "申诉成立：r3 改判 full",
+      "amended_from": {
+        "score": 2.0,
+        "checks": [
+          {
+            "rubric_id": "r1",
+            "status": "partial",
+            "note": "讲到夸花，没讲到听鸟叫、说她只顾赶路像去上学"
+          },
+          {
+            "rubric_id": "r2",
+            "status": "missed",
+            "note": "没讲到她自己的理由：想给外婆带花、觉得时间还早"
+          },
+          {
+            "rubric_id": "r3",
+            "status": "partial",
+            "note": "没明确说她离开了大路——这正是妈妈叮嘱过的那条"
+          },
+          {
+            "rubric_id": "r4",
+            "status": "full",
+            "note": ""
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch1-q1",
+      "mode": "review",
+      "round": null,
+      "date": "2026-12-02",
+      "answer": "送蛋糕和葡萄酒，外婆病了身子虚，吃了能好；趁天还没热快走；别离开大路往林子里跑，会摔倒打碎瓶子；进门先说早上好。",
+      "checks": [
+        {
+          "rubric_id": "r1",
+          "status": "full",
+          "note": ""
+        },
+        {
+          "rubric_id": "r2",
+          "status": "full",
+          "note": ""
+        },
+        {
+          "rubric_id": "r3",
+          "status": "partial",
+          "note": "漏了打碎瓶子的后果：外婆就喝不到了"
+        },
+        {
+          "rubric_id": "r4",
+          "status": "partial",
+          "note": "漏了别东张西望"
+        }
+      ],
+      "score": 3.0,
+      "max_score": 4,
+      "ratio": 0.75,
+      "contradictions": [],
+      "auto_wrong": false,
+      "manual_wrong": false,
+      "peeked": false,
+      "note": "",
+      "rating": "hard"
+    },
+    {
+      "qid": "ch4-q1",
+      "mode": "review",
+      "round": null,
+      "date": "2026-12-02",
+      "answer": "门开着，她觉得奇怪。外婆样子怪。",
+      "checks": [
+        {
+          "rubric_id": "r1",
+          "status": "full",
+          "note": ""
+        },
+        {
+          "rubric_id": "r2",
+          "status": "missed",
+          "note": "没讲到她一进屋就害怕、和平时不一样"
+        },
+        {
+          "rubric_id": "r3",
+          "status": "missed",
+          "note": "没讲到喊早上好没人回答"
+        },
+        {
+          "rubric_id": "r4",
+          "status": "partial",
+          "note": "没讲到睡帽拉低盖住了脸"
+        }
+      ],
+      "score": 1.5,
+      "max_score": 4,
+      "ratio": 0.375,
+      "contradictions": [],
+      "auto_wrong": true,
+      "manual_wrong": false,
+      "peeked": false,
+      "note": "",
+      "rating": "again"
+    },
+    {
+      "qid": "ch6-q1",
+      "mode": "review",
+      "round": null,
+      "date": "2026-12-02",
+      "answer": "这次小红帽没理狼，一直走大路到了外婆家，告诉了外婆。她们把门关上不开。狼爬到屋顶上。外婆让她把煮香肠的水倒进门口的石槽，狼闻到香味掉下来淹死了。",
+      "checks": [
+        {
+          "rubric_id": "r1",
+          "status": "full",
+          "note": ""
+        },
+        {
+          "rubric_id": "r2",
+          "status": "partial",
+          "note": "讲到关门不开，没讲狼冒充小红帽敲门"
+        },
+        {
+          "rubric_id": "r3",
+          "status": "partial",
+          "note": "讲到上屋顶，没讲它打算等小红帽傍晚回家时跟着吃掉她"
+        },
+        {
+          "rubric_id": "r4",
+          "status": "full",
+          "note": ""
+        },
+        {
+          "rubric_id": "r5",
+          "status": "partial",
+          "note": "没讲到它伸长脖子、脚下一滑"
+        }
+      ],
+      "score": 3.5,
+      "max_score": 5,
+      "ratio": 0.7,
+      "contradictions": [],
+      "auto_wrong": false,
+      "manual_wrong": false,
+      "peeked": false,
+      "note": "",
+      "rating": "hard"
+    }
+  ],
+  "cards": {
+    "ch1-q1": {
+      "status": "active",
+      "since": "2026-12-01",
+      "repetition": 1,
+      "interval_days": 1,
+      "ease_factor": 2.36,
+      "good_streak": 0,
+      "next_review": "2026-12-03",
+      "last_reviewed": "2026-12-02",
+      "history": [
+        {
+          "date": "2026-12-02",
+          "rating": "hard",
+          "next_review": "2026-12-03"
+        }
+      ]
+    },
+    "ch2-q1": {
+      "status": "active",
+      "since": "2026-12-01",
+      "repetition": 0,
+      "interval_days": 1,
+      "ease_factor": 2.5,
+      "good_streak": 0,
+      "next_review": "2026-12-02",
+      "last_reviewed": null,
+      "history": []
+    },
+    "ch3-q1": {
+      "status": "active",
+      "since": "2026-12-01",
+      "repetition": 0,
+      "interval_days": 1,
+      "ease_factor": 2.5,
+      "good_streak": 0,
+      "next_review": "2026-12-02",
+      "last_reviewed": null,
+      "history": []
+    },
+    "ch4-q1": {
+      "status": "active",
+      "since": "2026-12-01",
+      "repetition": 0,
+      "interval_days": 1,
+      "ease_factor": 1.96,
+      "good_streak": 0,
+      "next_review": "2026-12-03",
+      "last_reviewed": "2026-12-02",
+      "history": [
+        {
+          "date": "2026-12-02",
+          "rating": "again",
+          "next_review": "2026-12-03"
+        }
+      ]
+    },
+    "ch5-q1": {
+      "status": "active",
+      "since": "2026-12-01",
+      "repetition": 0,
+      "interval_days": 1,
+      "ease_factor": 2.5,
+      "good_streak": 0,
+      "next_review": "2026-12-02",
+      "last_reviewed": null,
+      "history": []
+    },
+    "ch6-q1": {
+      "status": "active",
+      "since": "2026-12-01",
+      "repetition": 1,
+      "interval_days": 1,
+      "ease_factor": 2.36,
+      "good_streak": 0,
+      "next_review": "2026-12-03",
+      "last_reviewed": "2026-12-02",
+      "history": [
+        {
+          "date": "2026-12-02",
+          "rating": "hard",
+          "next_review": "2026-12-03"
+        }
+      ]
+    },
+    "ch4-q2": {
+      "status": "active",
+      "since": "2026-12-01",
+      "repetition": 0,
+      "interval_days": 1,
+      "ease_factor": 2.5,
+      "good_streak": 0,
+      "next_review": "2026-12-02",
+      "last_reviewed": null,
+      "history": []
+    }
+  }
+}
