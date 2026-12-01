@@ -1,33 +1,10 @@
-# AI Study Workbench (`socratic-workbench`)
+# AI Study Workbench (`study-workbench`)
 
-> **Source-Driven Active Learning** skill (`Blind-First Loop` + `Dual-File Spoiler Lock` + `Answer-Grounded Mock`) that turns any book, textbook, codebase, exam guide, or language resource into spoiler-free active practice, verified memorization, and live closed-book mock simulations.
+> A free Agent Skill for closed-book "explain it back" study: split the learner's own material into chapters, ask short-answer questions with source-quoted rubric points, let the learner answer blind in their own words, grade rubric by rubric against the source (full / partial / missed, deterministic score), keep a wrong-question pool and schedule spaced reviews (SM-2). Chinese-first, works in Claude Code, Codex and any agent that reads SKILL.md.
 
-## Core Signature Workflow
-1. **Material Ingest & Standard Answer Extraction (`answer_key.md`)**: Feed real books, docs, syllabi, or codebases in chat. The AI extracts grounded standard answers and misconception traps first—hidden from the learner.
-2. **Blind-First Practice (`workbench.md`)**: Learner practices blind `(N points)` recall or **4-Slot Plain-Language Coding** (`1:1` literal compilation with zero silent fixes) while the AI probes missed points using concrete counterexamples.
-3. **Unlock & Memorize**: Only after clearing probes and tests do concise bold-keyword standard answers unlock for fast retention.
-4. **Answer-Grounded Mock Simulation**: AI uses `answer_key.md` as its live rubric to run closed-book mock interviews, oral exams, case challenges, or situational dialogues.
-
-## Documentation & Languages
-- [English README](README.md)
-- [Simplified Chinese (简体中文)](README.zh-CN.md)
-- [Traditional Chinese (繁體中文)](README.zh-TW.md)
-- [Japanese (日本語)](README.ja.md)
-- [Korean (한국어)](README.ko.md)
-- [Spanish (Español)](README.es.md)
-
-## Repository Files
-- [Skill Specification](skills/socratic-workbench/SKILL.md): Main conversational workflow for `npx skills`, Antigravity, Claude Code, Codex.
-- [Internal Coach Rules](skills/socratic-workbench/references/coach-behavior.md): Invisible guardrails for consistent behavior across lightweight/Flash models.
-- [Books & Textbooks Track](skills/socratic-workbench/references/track-textbook.md)
-- [Code & System Design Track](skills/socratic-workbench/references/track-coding.md)
-- [Exams & Interviews Track](skills/socratic-workbench/references/track-interview.md)
-- [Foreign Language Materials Track](skills/socratic-workbench/references/track-language.md)
-- [Cursor Rule](adapters/cursor/socratic-workbench.mdc) & [Web Prompts](adapters/web-llm/system-prompt.en.md)
-- [Integrity Checker](skills/socratic-workbench/scripts/init_workbench.py): Optional `--check` script verifying zero spoiler leaks.
-
-## Showcase Workbenches
-- [Textbook Example: Supply, Demand & Price Ceilings](examples/01-textbook-supply-demand/workbench.md)
-- [Coding Example: Token Bucket Rate Limiter](examples/02-coding-token-bucket/workbench.md)
-- [Interview Example: Database MVCC & Write Skew](examples/03-interview-mvcc/workbench.md)
-- [Language Book Example: Workplace Pushback](examples/04-language-workplace-pushback/workbench.md)
+- [Skill](skills/study-workbench/SKILL.md): main workflow and five ground rules
+- [Question design](skills/study-workbench/references/question-design.md)
+- [Grading rules](skills/study-workbench/references/grading.md): scoring formula, feedback format, prompt-injection and appeal handling
+- [Review schedule](skills/study-workbench/references/review-schedule.md)
+- [State file format](skills/study-workbench/references/state-format.md)
+- [Example session: Little Red Riding Hood](examples/little-red-riding-hood-session.md)

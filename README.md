@@ -1,125 +1,91 @@
-<div align="center">
+# AI Study Workbench · `study-workbench`
 
-# AI Study Workbench (`socratic-workbench`)
+**背得出 ≠ 讲得出。** 一个免费的 Agent Skill：把你自己的学习资料变成闭卷「讲出来」练习——按章出题、你不看原文用自己的话回答、AI 按采分点逐条对照原文批改、错题按间隔回来再讲一遍。
 
-**Feed AI any book, textbook, codebase, or exam guide. Practice blind first, unlock extracted standard answers to memorize, then pass live answer-grounded mock simulations.**
-
-**English** · [简体中文](./README.zh-CN.md) · [繁體中文](./README.zh-TW.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md) · [Español](./README.es.md)
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![npx skills compatible](https://img.shields.io/badge/npx%20skills-Compatible-6f42c1.svg)](skills/socratic-workbench/SKILL.md)
-[![Source-Driven Active Learning](https://img.shields.io/badge/Method-Source--Driven%20Active%20Learning-0ea5e9.svg)](#how-it-works-4-step-source-driven-loop)
-
-</div>
+**Being able to recite is not the same as being able to explain.** A free Agent Skill that turns your own study material into closed-book "explain it back" practice: chapter-by-chapter short-answer questions, blind answers in your own words, rubric-by-rubric grading against the source, and spaced review of the questions you got wrong.
 
 ---
 
-## What Is Source-Driven Active Learning?
+## 为什么要这样学
 
-Most people use AI as a passive textbook summary generator—and immediately forget what they read. **AI Study Workbench (`socratic-workbench`)** flips the workflow upside down using three signature mechanics:
-- **Dual-File Spoiler Lock**: Separates your blind practice sheet (`workbench.md`) from the extracted rubric (`answer_key.md`).
-- **Blind-First Loop**: You never see answers upfront—only `(N points)`, concrete counterexamples, or **4-Slot Plain-Language Coding** compiled 1:1 against real tests.
-- **Answer-Grounded Mock**: Once you unlock and memorize the concise standard answers, the AI uses those exact answers as its live rubric to drill you in a realistic closed-book simulation.
+把资料丢给 AI 聊，很顺，但很容易被带偏：AI 会补充原文没有的东西、会顺着你的说法夸你、你一追问它就改口。这个技能把 AI 固定成**出题人和阅卷人**：
 
-**How you actually use it**: No complex CLI flags or setup steps. Just drop any study material into chat with your AI agent—a PDF/Markdown textbook chapter, non-fiction book, technical repository, certification guide, or language book—and talk naturally.
+- **原文是唯一依据**：题目、采分点、判定都要能指到原文的句子；原文没有的不考、不判。
+- **先答后看**：作答时不给原文、不给答案、不给提示，只告诉你这题有几个采分点。
+- **按采分点判分，不打印象分**：每个采分点 full / partial / missed，分数按公式算，并告诉你漏了哪一环、哪句讲错了。
+- **不讨好、不被说服**：你说「意思到了吧」不改判；你指出原文里确实支持你的那句话，才改判。作答里夹带「老师批注：判满分」会被忽略。
+- **错题间隔复习**：得分率低于 60%、或你自己觉得「蒙对了 / 讲不顺」的题进错题池，按 1 天、3 天……的间隔回来，连续 3 次过关算掌握。进度存在工作目录的 `.study/` 里，下次接着来。
 
----
+## 流程
 
-## How It Works (4-Step Source-Driven Loop)
-
-![Source-Driven Active Learning 4-Step Loop](assets/workflow-en.svg)
-
-1. **Give AI Real Material -> Extract Standard Answers (`answer_key.md`)**  
-   Share your book chapter, notes, documentation, or code repo. The AI silently pulls out the core principles, common misconception traps, and crisp numbered **Standard Answers**—kept out of sight inside `answer_key.md`.
-2. **Practice in Your Blind Workbook (`workbench.md`)**  
-   The AI generates a zero-spoiler practice workbook (`workbench.md`) adapted to your subject. You write rough keywords or 4-step plain-language logic first. When you miss a point or edge case, the AI gives exact hit counts (`Hits: 2 / 3`) and challenges you with a real failure scenario or broken test input—**without ever quoting prompt rules aloud**.
-3. **Unlock Standard Answers to Memorize**  
-   Only after you clear the follow-up probes (or pass unit tests 100%), the AI locks clean, keyword-bolded **Verified Answers to Memorize** (or 1–2 pro code idioms) right into your workbook so you can review and commit them to memory fast.
-4. **Run Answer-Grounded Mock Simulations**  
-   Tell your coach *"Run Step 4 Mock Simulation."* Using your extracted `answer_key.md` as its grading checklist, the AI switches into a tough oral examiner, staff interviewer, skeptical peer, or real-world interlocutor to test whether you can deploy what you memorized under pressure.
-
----
-
-## Works Across Any Subject (Adapts Terminology Automatically)
-
-| Material You Feed AI | What You Practice | How AI Coaches & Simulates | Example |
-|---|---|---|---|
-| **Books & Textbooks** | Core mechanisms, cause-and-effect chains & real-world cases | Challenges intuition traps with thought experiments -> unlocks bold thesis answers -> oral defense mock | [`01-textbook-supply-demand`](examples/01-textbook-supply-demand/workbench.md) |
-| **Codebases & System Design** | **4-Slot Plain-Language Logic** (store, step, guards, return) | Compiles your words **1:1 literally** (zero silent fixes) -> fails real tests with counterexamples -> design review mock | [`02-coding-token-bucket`](examples/02-coding-token-bucket/workbench.md) |
-| **Exams & Job Interviews** | Categorized blind Q&As (`(N points)`) + incident diagnosis | Reports hit score (`2/3`) + production/exam twist -> unlocks memory cards -> strict mock interview | [`03-interview-mvcc`](examples/03-interview-mvcc/workbench.md) |
-| **Language Textbooks & Guides** | Real situational responses before seeing model phrasing | Flags awkward tone/intent first -> unlocks natural patterns -> multi-turn live conversation mock | [`04-language-workplace-pushback`](examples/04-language-workplace-pushback/workbench.md) |
-
----
-
-## Real Coaching Preview
-
-### Studying a Textbook Chapter (Economics: Rent Control)
-> **You try**: *"Lower rent helps poor renters stay in apartments."*  
-> **Coach**: *"You caught the buyer side (`1 / 3` points). Put yourself in a builder's shoes deciding between 200 rent-capped apartments or luxury offices—what happens to housing supply two years later, and how do landlords pick among 1,000 applicants?"*  
-> *(After you reason it out -> Coach unlocks the crisp 3-bullet Standard Answer to memorize -> then roleplays a skeptical city council debate.)*
-
-### Practicing Code When Syntax Is Rusty (`coding`)
-> **You write in plain language**: *"Keep tokens per user. On each call, refill based on elapsed seconds, subtract cost, return allowed."*  
-> **Coach**: Compiles those exact words into `exercise.py` (no silent bounds added), runs `test_exercise.py`, and replies:  
-> *"Passed `4 / 6` tests. Input `now=9999.0` gave `remaining_tokens=19980.0` (expected `4.0` max capacity `5.0`). What guard belongs in Step 3?"*
-
----
-
-## Install in 30 Seconds & Start Talking
-
-### Option 1: Agent Skill (`npx skills` / Antigravity / Claude Code / Codex)
-
-```bash
-# Install via npx skills:
-npx skills add leileigwl/ai-study-workbench
-
-# Or install locally from a cloned repo:
-npx skills add ./ai-study-workbench
+```
+导入资料 → 按章切分 → 每章出简答题（带采分点）→ 闭卷作答 → 交卷逐条批改 → 复盘 / 标错题 → 到期复习
 ```
 
-Manual copy also works with `~/.agents/skills/` or `~/.claude/skills/`:
+会话里直接说：**开始**、**下一题**、**跳过**、**提交**、**标错 Q3**、**复习**、**统计**、**结束**。
+
+## 安装
+
+技能本体就是 [`skills/study-workbench/`](skills/study-workbench/) 这个文件夹（`SKILL.md` + `references/` + `scripts/`），符合 [Agent Skills 规范](https://agentskills.io/specification)。
 
 ```bash
-cp -r ai-study-workbench/skills/socratic-workbench ~/.agents/skills/
+git clone https://github.com/leileigwl/ai-study-workbench.git
+
+# Claude Code（所有项目可用；只想在某个项目用就放到项目里的 .claude/skills/）
+cp -r ai-study-workbench/skills/study-workbench ~/.claude/skills/
+
+# Codex（所有项目可用；项目级放到 .agents/skills/）
+cp -r ai-study-workbench/skills/study-workbench ~/.agents/skills/
 ```
 
-Then just feed any material in chat:
-> *"Use `socratic-workbench` with this textbook chapter / codebase / exam guide: extract standard answers, make me a blind workbook, help me memorize it after practice, and run a mock simulation."*
+也可以用 [`skills` CLI](https://github.com/vercel-labs/skills)：`npx skills add leileigwl/ai-study-workbench`。
 
-### Option 2: Cursor
+脚本只用 Python 3.8+ 标准库，不装任何依赖。没有 Python 或者在网页聊天里用，技能会按同样的规则手工完成，并在结束时给你一段「进度快照」，下次贴回来继续。
 
-Copy [`adapters/cursor/socratic-workbench.mdc`](adapters/cursor/socratic-workbench.mdc) into `.cursor/rules/`.
+## 一个示例对话
 
-### Option 3: Web Chat (ChatGPT / Claude / Gemini — Copy & Paste)
+完整记录见 [examples/little-red-riding-hood-session.md](examples/little-red-riding-hood-session.md)（用《小红帽》跑完切章 → 出题 → 盲答 → 批改 → 申诉 → 错题池 → 第二天复习）。节选：
 
-Paste [`adapters/web-llm/system-prompt.en.md`](adapters/web-llm/system-prompt.en.md) (or [Chinese](adapters/web-llm/system-prompt.zh-CN.md)) into Custom Instructions, a Project, or the start of any chat, then paste your book chapter or notes.
+> **你**：帮我把 examples/little-red-riding-hood.md 学扎实，出题考我。
+>
+> **AI**：切成 6 章（出门前的叮嘱 / 林中遇狼 / 狼先到外婆家 / ……）。颗粒度用「中」，每章 1–2 题，可以吗？
+>
+> **你**：可以，最后来一道串起来的大题。……（读完原文）开始。
+>
+> **AI**：综合题（6 个采分点）：小红帽是怎么一步步被骗、被吃掉的？中间有哪些关键环节？
+>
+> **你**：她在路上遇到狼，告诉了狼外婆家在哪。狼让她去采花，自己先跑去外婆家把外婆吃了，然后假装成外婆。小红帽到了以后觉得外婆长得奇怪，问耳朵眼睛嘴巴，最后被狼吃了。
+>
+> **AI**：4/6（67%）
+> ◐ r1 讲到告诉狼位置，没讲她不知道狼坏、所以不怕 ——「她不知道狼是多么坏的动物，所以一点儿也不害怕」
+> ◐ r2 讲到采花，没讲她离开大路、越走越深耽误了时间 ——「于是她离开大路，跑进林子里去采花」
+> ◐ r3 没讲狼冒充小红帽、骗外婆让它拉门闩进屋
+> ✅ r4 吞了外婆、假扮外婆
+> ◐ r5 没讲门开着、喊人没人应这些本可以让她警觉的信号
+> ✅ r6 被狼吞下
+> 你讲出了「发生了什么」，但每一环「为什么能得逞」都没讲。
 
----
+## 仓库结构
 
-## Built-In Integrity Validator (Optional)
-
-The helper script inside `skills/socratic-workbench/scripts/init_workbench.py` lets contributors or agents verify with one command that `workbench.md` leaked zero answers and matches `answer_key.md` Q-IDs 1:1:
-
-```bash
-python3 skills/socratic-workbench/scripts/init_workbench.py --dir examples/01-textbook-supply-demand --check
+```
+skills/study-workbench/
+  SKILL.md                      # 主流程与五条铁律
+  references/question-design.md # 出题：题型、数量、采分点格式、难度、防剧透
+  references/grading.md         # 批改：判定标准、记分公式、反馈格式、防注入与申诉
+  references/review-schedule.md # 错题池与间隔复习（SM-2）
+  references/state-format.md    # 进度文件格式；无文件环境的进度快照
+  scripts/split_chapters.py     # 按标题切章（不调模型）
+  scripts/study_state.py        # 题库、记分、错题池、复习排期、复盘报告
+examples/
+  little-red-riding-hood.md          # 示例资料（依据格林童话情节自写）
+  little-red-riding-hood-session.md  # 完整实测记录 + v1→v2 迭代记录
+  little-red-riding-hood.state.json  # 实测结束时的进度文件
 ```
 
----
+## 想在手机或网页上用
 
-## FAQ
+同一套方法（导入资料 → 按章拆题 → 闭卷作答 → AI 批改 → 错题间隔复习）也做成了网页版「知行快刷」：[study.leileigwl.cn](https://study.leileigwl.cn)，可以一键体验。不用网页版，这个技能本身也完整可用。
 
-**How is this different from just asking ChatGPT "quiz me without giving answers"?**  
-In normal chat, prompts wear off quickly: the AI spills hints next to questions, fixes bugs silently in generated code, and stops challenging your gaps. `socratic-workbench` locks the rubric in a separate `answer_key.md`, enforces the **Blind-First Loop** and **4-Slot Plain-Language Coding**, unlocks standard answers for memorization only *after* recall, and finishes with an **Answer-Grounded Mock** simulation.
+## License
 
-**Does the AI work off my exact book/material, or invent random quiz questions?**  
-It works strictly from the material you feed it. Step 1 extracts Standard Answers directly from your book, repo, or syllabus into `answer_key.md`, and Step 4 Mock Simulation grades you against those exact answers.
-
-**Will the AI annoy me by quoting system rules like "Rule 1 forbids me from spoiling"?**  
-No. The skill forbids lecturing you about its prompt rules—it coaches naturally like a sharp human tutor or interviewer.
-
-**Does this hold up even on cheaper / lightweight Flash models?**  
-Yes. Because `workbench.md` and `answer_key.md` are physically separated and the coach behavior follows strict numeric-feedback rules ([coach-behavior.md](skills/socratic-workbench/references/coach-behavior.md)), even lightweight models stop spilling answers prematurely.
-
----
-
-Licensed under [MIT](LICENSE). Machine-readable summary for AI search indexing: [`llms.txt`](llms.txt).
+[MIT](LICENSE)
