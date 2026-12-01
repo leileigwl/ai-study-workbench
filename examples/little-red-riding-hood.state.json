@@ -432,6 +432,7 @@
       "score": 2.0,
       "max_score": 4,
       "ratio": 0.5,
+      "contradictions": [],
       "auto_wrong": true,
       "manual_wrong": false,
       "peeked": false,
@@ -458,6 +459,7 @@
       "score": 2.0,
       "max_score": 2,
       "ratio": 1.0,
+      "contradictions": [],
       "auto_wrong": false,
       "manual_wrong": false,
       "peeked": false,
@@ -494,6 +496,7 @@
       "score": 2.0,
       "max_score": 4,
       "ratio": 0.5,
+      "contradictions": [],
       "auto_wrong": true,
       "manual_wrong": false,
       "peeked": false,
@@ -530,7 +533,10 @@
       "score": 2.5,
       "max_score": 4,
       "ratio": 0.625,
-      "auto_wrong": false,
+      "contradictions": [
+        "说「外婆就开门了」→ 原文：外婆身子太虚起不了床，让狼自己拉门闩"
+      ],
+      "auto_wrong": true,
       "manual_wrong": false,
       "peeked": false,
       "note": ""
@@ -566,6 +572,7 @@
       "score": 1.0,
       "max_score": 4,
       "ratio": 0.25,
+      "contradictions": [],
       "auto_wrong": true,
       "manual_wrong": false,
       "peeked": false,
@@ -602,6 +609,7 @@
       "score": 3.0,
       "max_score": 4,
       "ratio": 0.75,
+      "contradictions": [],
       "auto_wrong": false,
       "manual_wrong": true,
       "peeked": false,
@@ -638,8 +646,11 @@
       "score": 3.0,
       "max_score": 4,
       "ratio": 0.75,
-      "auto_wrong": false,
-      "manual_wrong": true,
+      "contradictions": [
+        "说「他就开枪把狼打死了」→ 原文：猎人没有开枪，用剪刀剪开狼肚子；狼后来被塞满石头摔死"
+      ],
+      "auto_wrong": true,
+      "manual_wrong": false,
       "peeked": false,
       "note": ""
     },
@@ -674,6 +685,7 @@
       "score": 2.5,
       "max_score": 4,
       "ratio": 0.625,
+      "contradictions": [],
       "auto_wrong": false,
       "manual_wrong": false,
       "peeked": false,
@@ -715,6 +727,7 @@
       "score": 0.0,
       "max_score": 5,
       "ratio": 0.0,
+      "contradictions": [],
       "auto_wrong": true,
       "manual_wrong": false,
       "peeked": false,
@@ -761,6 +774,7 @@
       "score": 4.0,
       "max_score": 6,
       "ratio": 0.6667,
+      "contradictions": [],
       "auto_wrong": false,
       "manual_wrong": false,
       "peeked": false,
@@ -797,6 +811,7 @@
       "score": 2.5,
       "max_score": 4,
       "ratio": 0.625,
+      "contradictions": [],
       "auto_wrong": false,
       "manual_wrong": false,
       "peeked": false,
@@ -858,6 +873,7 @@
       "score": 3.0,
       "max_score": 4,
       "ratio": 0.75,
+      "contradictions": [],
       "auto_wrong": false,
       "manual_wrong": false,
       "peeked": false,
@@ -895,6 +911,7 @@
       "score": 1.5,
       "max_score": 4,
       "ratio": 0.375,
+      "contradictions": [],
       "auto_wrong": true,
       "manual_wrong": false,
       "peeked": false,
@@ -937,6 +954,7 @@
       "score": 3.5,
       "max_score": 5,
       "ratio": 0.7,
+      "contradictions": [],
       "auto_wrong": false,
       "manual_wrong": false,
       "peeked": false,
@@ -973,6 +991,17 @@
       "last_reviewed": null,
       "history": []
     },
+    "ch3-q1": {
+      "status": "active",
+      "since": "2026-12-01",
+      "repetition": 0,
+      "interval_days": 1,
+      "ease_factor": 2.5,
+      "good_streak": 0,
+      "next_review": "2026-12-02",
+      "last_reviewed": null,
+      "history": []
+    },
     "ch4-q1": {
       "status": "active",
       "since": "2026-12-01",
@@ -989,6 +1018,17 @@
           "next_review": "2026-12-03"
         }
       ]
+    },
+    "ch5-q1": {
+      "status": "active",
+      "since": "2026-12-01",
+      "repetition": 0,
+      "interval_days": 1,
+      "ease_factor": 2.5,
+      "good_streak": 0,
+      "next_review": "2026-12-02",
+      "last_reviewed": null,
+      "history": []
     },
     "ch6-q1": {
       "status": "active",
@@ -1008,17 +1048,6 @@
       ]
     },
     "ch4-q2": {
-      "status": "active",
-      "since": "2026-12-01",
-      "repetition": 0,
-      "interval_days": 1,
-      "ease_factor": 2.5,
-      "good_streak": 0,
-      "next_review": "2026-12-02",
-      "last_reviewed": null,
-      "history": []
-    },
-    "ch5-q1": {
       "status": "active",
       "since": "2026-12-01",
       "repetition": 0,

@@ -10,19 +10,26 @@ Commands (all accept --dir and --date YYYY-MM-DD for "today"):
   add      --set S --file questions.json                               add questions (list or {"questions": [...]});
            refuses any rubric whose source_quote is not found verbatim in the source
   show     --set S [--chapter ch1] [--qid Q]                           blind-safe view: id, stem, rubric count
-  grade    --set S --qid Q --checks JSON [--answer-file F] [--flag] [--peeked] [--note TEXT] [--amend]
+  grade    --set S --qid Q --checks JSON [--answer-file F] [--flag] [--peeked] [--contradiction TEXT ...]
+           [--note TEXT] [--amend [--no-contradiction]]
            record a learning-round attempt; prints score; wrong -> pool (review tomorrow).
-           --amend replaces the latest attempt (after an accepted appeal) and fixes the pool.
+           --peeked marks only THIS question (the one being answered when the learner looked at the source).
+           --contradiction records a statement that contradicts the source (讲错); repeatable. Any contradiction
+           puts the question in the pool even when the ratio is >= 0.6 (stricter than the web app).
+           --amend replaces the latest attempt (after an accepted appeal) and fixes the pool; it keeps the
+           earlier contradictions unless new ones are given or --no-contradiction clears them.
   flag     --set S --qid Q                                             learner marks a question wrong by hand
-  review   --set S --qid Q --checks JSON [--rating again|hard|good] [--answer-file F]
-           record a review attempt and move the card (SM-2)
+  review   --set S --qid Q --checks JSON [--rating again|hard|good] [--answer-file F] [--contradiction TEXT ...]
+           record a review attempt and move the card (SM-2); a contradiction makes the suggested rating "again"
   due      [--set S]                                                   cards due today (all sets if no --set)
   stats    [--set S]                                                   progress summary
   report   --set S                                                     Markdown recap + review plan
 
---checks is a JSON list: [{"rubric_id": "r1", "status": "full|partial|missed", "note": "..."}].
+--checks is a JSON list: [{"rubric_id": "r1", "status": "full|partial|missed", "note": "..."}],
+or an object {"checks": [...], "contradictions": ["..."]}.
 Scoring is deterministic: full=1, partial=0.5, missed=0; ratio=score/rubric_count;
-ratio < 0.6 => auto wrong; suggested review rating: >=0.85 good, >=0.6 hard, else again.
+ratio < 0.6 or any contradiction => auto wrong; suggested review rating: any contradiction => again,
+else >=0.85 good, >=0.6 hard, else again.
 """
 
 from __future__ import annotations
@@ -91,12 +98,19 @@ def read_answer(args) -> str:
 
 # ---------------------------------------------------------------- scoring + SM-2
 
-def score(q: dict, checks_json: str) -> dict:
+def score(q: dict, checks_json: str, contradictions=None) -> dict:
     try:
         raw = json.loads(checks_json)
     except json.JSONDecodeError as e:
         die(f"--checks is not valid JSON: {e}")
-    raw = raw.get("checks", raw) if isinstance(raw, dict) else raw
+    contra = list(contradictions or [])
+    if isinstance(raw, dict):
+        extra = raw.get("contradictions") or []
+        if isinstance(extra, str):
+            extra = [extra]
+        contra += [str(x) for x in extra]
+        raw = raw.get("checks", [])
+    contra = [c.strip()[:300] for c in contra if str(c).strip()]
     by_id = {}
     for c in raw or []:
         status = str(c.get("status", "missed")).strip().lower()
@@ -110,8 +124,9 @@ def score(q: dict, checks_json: str) -> dict:
     s = sum(STATUS_WEIGHT[c["status"]] for c in aligned)
     n = len(aligned)
     ratio = round(s / n, 4) if n else 0.0
-    rating = "good" if ratio >= GOOD_THRESHOLD else "hard" if ratio >= WRONG_THRESHOLD else "again"
-    return {"checks": aligned, "score": s, "max_score": n, "ratio": ratio, "auto_wrong": ratio < WRONG_THRESHOLD, "suggested_rating": rating}
+    rating = "again" if contra else "good" if ratio >= GOOD_THRESHOLD else "hard" if ratio >= WRONG_THRESHOLD else "again"
+    return {"checks": aligned, "score": s, "max_score": n, "ratio": ratio, "contradictions": contra,
+            "auto_wrong": ratio < WRONG_THRESHOLD or bool(contra), "suggested_rating": rating}
 
 
 def new_card(d: date) -> dict:
@@ -222,12 +237,12 @@ def cmd_show(args):
 
 
 def _record(args, st, q, mode):
-    result = score(q, args.checks)
+    result = score(q, args.checks, getattr(args, "contradiction", None))
     d = today(args)
     rnd = 1 + max([a["round"] for a in st["attempts"] if a["qid"] == q["id"] and a["mode"] == "learn"] or [0]) if mode == "learn" else None
     attempt = {"qid": q["id"], "mode": mode, "round": rnd, "date": d.isoformat(), "answer": read_answer(args),
                "checks": result["checks"], "score": result["score"], "max_score": result["max_score"], "ratio": result["ratio"],
-               "auto_wrong": result["auto_wrong"], "manual_wrong": bool(getattr(args, "flag", False)),
+               "contradictions": result["contradictions"], "auto_wrong": result["auto_wrong"], "manual_wrong": bool(getattr(args, "flag", False)),
                "peeked": bool(getattr(args, "peeked", False)), "note": getattr(args, "note", "") or ""}
     st["attempts"].append(attempt)
     return result, attempt, d
@@ -246,6 +261,13 @@ def cmd_grade(args):
             args.answer = prev["answer"]
         args.flag = args.flag or prev["manual_wrong"]
         args.peeked = args.peeked or prev["peeked"]
+        try:
+            given = json.loads(args.checks)
+        except json.JSONDecodeError:
+            given = None
+        new_contra = args.contradiction or (isinstance(given, dict) and "contradictions" in given)
+        if not new_contra and not args.no_contradiction:  # an appeal on a rubric does not erase a 讲错 by itself
+            args.contradiction = list(prev.get("contradictions") or [])
     result, attempt, d = _record(args, st, q, "learn")
     if prev:
         attempt["round"] = prev["round"]
@@ -259,8 +281,22 @@ def cmd_grade(args):
         del st["cards"][q["id"]]  # the card existed only because of the amended verdict
     save(args, st)
     out({"qid": q["id"], "round": attempt["round"], "score": result["score"], "max_score": result["max_score"],
-         "ratio": result["ratio"], "auto_wrong": result["auto_wrong"], "in_wrong_pool": wrong,
+         "ratio": result["ratio"], "auto_wrong": result["auto_wrong"], "contradictions": attempt["contradictions"],
+         "wrong_reasons": _wrong_reasons(attempt), "in_wrong_pool": wrong,
          "next_review": st["cards"][q["id"]]["next_review"] if wrong else None, "checks": result["checks"]})
+
+
+def _wrong_reasons(a: dict) -> list:
+    why = []
+    if a["ratio"] < WRONG_THRESHOLD:
+        why.append("低于 60%")
+    if a.get("contradictions"):
+        why.append("讲错（与原文矛盾）")
+    if a["manual_wrong"]:
+        why.append("手动标错")
+    if a["peeked"]:
+        why.append("作答前看了原文")
+    return why
 
 
 def cmd_flag(args):
@@ -288,7 +324,7 @@ def cmd_review(args):
     attempt["rating"] = rating
     save(args, st)
     out({"qid": q["id"], "score": result["score"], "max_score": result["max_score"], "ratio": result["ratio"],
-         "suggested_rating": result["suggested_rating"], "rating_used": rating, "card_status": card["status"],
+         "suggested_rating": result["suggested_rating"], "contradictions": result["contradictions"], "rating_used": rating, "card_status": card["status"],
          "next_review": card["next_review"] if card["status"] == "active" else None, "checks": result["checks"]})
 
 
@@ -383,21 +419,17 @@ def cmd_report(args):
     lines += ["", "## 错题池与复习计划", "", "| 题目 | 最近得分 | 入池原因 | 下次复习 | 之后每次都过关的话 |", "|---|---|---|---|---|"]
     for qid, c in sorted(st["cards"].items(), key=lambda kv: kv[1]["next_review"]):
         a = latest.get(qid)
-        why = []
-        if a:
-            if a["auto_wrong"]:
-                why.append("低于 60%")
-            if a["manual_wrong"]:
-                why.append("手动标错")
-            if a["peeked"]:
-                why.append("作答前看了原文")
+        why = _wrong_reasons(a) if a else []
         la = last_any.get(qid)
         sc = f"{la['score']:g}/{la['max_score']:g}" + ("（复习）" if la["mode"] == "review" else "") if la else "-"
         stem = qs[qid]["stem"]
         stem = stem if len(stem) <= 30 else stem[:29] + "…"
         lines.append(f"| {qid}：{stem} | {sc} | {'、'.join(why) or '-'} | "
                      f"{_due_label(c, d)} | {_projection(c)} |")
-    lines += ["", "复习规则：到期题闭卷重答 → 按采分点批改 → 得分率 ≥85% 记 good、60–85% 记 hard、<60% 记 again（明天再来）。",
+    contra = [(qid, a["contradictions"]) for qid, a in latest.items() if a.get("contradictions")]
+    if contra:
+        lines += ["", "## 讲错（与原文矛盾）", ""] + [f"- {qid}：{'；'.join(c)}" for qid, c in contra]
+    lines += ["", "复习规则：到期题闭卷重答 → 按采分点批改 → 得分率 ≥85% 记 good、60–85% 记 hard、<60% 或有讲错记 again（明天再来）。",
               "最后一列是之后每次都 good 时的复习日期；hard 会缩短间隔，again 回到明天。连续 3 次 good 视为掌握。"]
     print("\n".join(lines))
 
@@ -422,11 +454,14 @@ def main(argv=None):
     for name in ("grade", "review"):
         sp = p(name); sp.add_argument("--qid", required=True); sp.add_argument("--checks", required=True)
         sp.add_argument("--answer-file"); sp.add_argument("--answer")
+        sp.add_argument("--contradiction", action="append", default=[], metavar="TEXT",
+                        help="a statement in the answer that contradicts the source (讲错); repeatable; forces the wrong pool / again")
         if name == "grade":
             sp.add_argument("--flag", action="store_true", help="learner marks it wrong (蒙对/讲不顺)")
-            sp.add_argument("--peeked", action="store_true", help="learner saw the source before answering")
+            sp.add_argument("--peeked", action="store_true", help="learner looked at the source while this question was the one being answered")
             sp.add_argument("--note")
             sp.add_argument("--amend", action="store_true", help="replace the latest learning attempt (appeal / grading fix)")
+            sp.add_argument("--no-contradiction", action="store_true", help="with --amend: the appeal cleared every contradiction")
         else:
             sp.add_argument("--rating", choices=list(RATING_QUALITY))
     sp = p("flag"); sp.add_argument("--qid", required=True)
